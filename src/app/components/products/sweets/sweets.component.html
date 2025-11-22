@@ -1,0 +1,22 @@
+<section>
+  <h2 class="gradient-text">Sweets list</h2>
+  <hr class="gradient-line">
+
+  <div class="row mx-3 p-1 container ms-auto me-auto">
+
+    <ng-container *ngFor="let product of products">
+      <div class="col-md-4 col-sm-12 col-12 mb-3 mt-3">
+        <div class="card p-1">
+          <img [src]="product.imagePath" class="custom-h-250" [alt]="product.pname">
+          <div class="card-body p-1">
+            <h4 class="card-title p-1">{{ product.pname }}</h4>
+            <p class="p-1">{{ product.pdesc }}</p>
+            <p class="p-1">Price: {{ product.price }}</p>
+            <button class="btn btn-primary m-1">Button-1</button>
+            <button class="btn btn-info m-1">Button-2</button>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</section>

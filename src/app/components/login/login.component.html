@@ -1,0 +1,57 @@
+<!-- Header Section Begins -->
+<app-header></app-header>
+<!-- Header Section Ends -->
+
+<div class="login-container">
+  <form class="login-form" (ngSubmit)="loginForm()" [formGroup]="loginData">
+    <h2>Login</h2>
+
+    <!-- Email Field -->
+    <div class="form-group">
+      <label for="email">Email<span class="text-danger">*</span></label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        placeholder="Enter your email"
+        required
+        formControlName="email"
+        [ngClass]="submit && form.email.errors ? 'border border-danger' : ''" />
+      <div class="text-danger" *ngIf="submit && form.email.errors">Enter Email</div>
+    </div>
+
+    <!-- Password Field -->
+    <div class="form-group">
+      <label for="password">Password<span class="text-danger">*</span></label>
+      <div class="password-wrapper">
+        <input
+          [type]="passwordFieldType"
+          id="password"
+          name="password"
+          placeholder="Enter your password"
+          required
+          formControlName="password"
+          [ngClass]="submit && form.password.errors ? 'border border-danger' : ''" />
+        <button type="button" class="toggle-btn" (click)="togglePasswordVisibility()">
+          <i class="fa" [ngClass]="passwordFieldType === 'password' ? 'fa-eye' : 'fa-eye-slash'"></i>
+        </button>
+      </div>
+      <div class="text-danger" *ngIf="submit && form.password.errors">Enter Password</div>
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit" class="btn btn-primary" [disabled]="loginData.invalid">
+      Login
+    </button>
+
+    <!-- Register Link -->
+    <p class="register-link">
+      Don't have an account?
+      <a routerLink="/register">Click here to register</a>
+    </p>
+  </form>
+</div>
+
+<!-- Footer Section Begins -->
+<app-footer></app-footer>
+<!-- Footer Section Ends -->

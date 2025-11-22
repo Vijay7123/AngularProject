@@ -1,0 +1,118 @@
+/* Container Layout */
+.login-container {
+  min-height: 90vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f4f6fb;
+}
+
+/* Form Layout */
+.login-form {
+  background: #fff;
+  padding: 40px 28px;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(44, 62, 80, 0.1);
+  width: 100%;
+  max-width: 450px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.login-form h2 {
+  text-align: center;
+  color: rgba(13, 110, 253, 1);
+}
+
+/* Input Fields */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 1rem;
+  color: #4b4b6b;
+}
+
+.form-group input {
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  transition: border 0.2s;
+}
+
+.form-group input:focus {
+  border: 1.5px solid #6c63ff;
+}
+
+/* Password visibility toggle */
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper input {
+  width: 100%;
+  padding-right: 35px;
+}
+
+.toggle-btn {
+  position: absolute;
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0 5px;
+}
+
+/* Submit Button */
+button[type="submit"] {
+  background-color: rgba(13, 110, 253, 1);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  transition: all 0.25s ease-in-out;
+}
+
+/* ✅ Disabled Button Fix — shows 🚫 cursor */
+button[type="submit"]:disabled,
+button[type="submit"][disabled] {
+  cursor: not-allowed !important;
+  pointer-events: all !important; /* allows hover only */
+  opacity: 0.6;
+  background-color: #a6c8ff; /* lighter blue when disabled */
+}
+
+/* ✅ Active Hover */
+button[type="submit"]:not(:disabled):hover {
+  cursor: pointer;
+  background-color: #0056d2;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Register Link */
+.register-link {
+  text-align: center;
+  font-size: 0.98rem;
+  color: #7a7a8c;
+}
+
+.register-link a {
+  color: rgba(13, 110, 253, 1);
+  text-decoration: none;
+  font-weight: 500;
+  margin-left: 4px;
+}
+
+.register-link a:hover {
+  text-decoration: underline;
+}

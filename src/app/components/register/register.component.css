@@ -1,0 +1,31 @@
+.typing-text {
+  font-size: 1.3rem;
+  font-weight: bold;
+  background: linear-gradient(90deg, #ff7eb3, #ff758c, #ffb199, #fcd34d, #4ade80, #60a5fa, #a78bfa);
+  -webkit-background-clip: text;
+  background-clip:text;
+  -webkit-text-fill-color: transparent;
+
+  border-right: 2px solid #ff7eb3;  /* cursor */
+  display: inline-block;
+  vertical-align: bottom;
+
+  white-space: nowrap;
+  overflow: hidden;
+
+  /* Loop effect */
+  width: 0ch;
+  animation: typing 6s steps(50, end) infinite alternate, 
+             blink 0.7s step-end infinite;
+}
+
+/* Typing + erasing loop */
+@keyframes typing {
+  from { width: 0ch; }
+  to   { width: 45ch; }
+}
+
+/* Cursor blink */
+@keyframes blink {
+  50% { border-color: transparent; }
+}
